@@ -32,41 +32,20 @@
     };
   </script>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #f5f2eb;
-      color: #1e2722;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      margin: 0; padding: 0; background-color: #f5f2eb; color: #1e2722;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    .nav-bar {
-      z-index: 90;
-    }
-    .app-modal {
-      z-index: 120;
-    }
-    .app-toast {
-      z-index: 150;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .nav-bar { z-index: 90; }
+    .app-modal { z-index: 120; }
+    .app-toast { z-index: 150; }
   </style>
 </head>
 <body class="min-h-screen bg-cream text-ink pb-28">
-  <!-- Cabecera superior -->
   <header class="sticky top-0 z-30 bg-[#232725] text-white shadow-sm">
     <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
       <div class="min-w-0">
@@ -74,43 +53,26 @@
           Tejados y Reformas La Unión
         </h1>
         <p id="headerSyncMeta" class="truncate text-xs text-stone-300">
-          Modo demo local · Sin socio activo
+          Sala local · Sin socio activo
         </p>
       </div>
-      <button
-        id="btnHeaderCode"
-        type="button"
-        class="shrink-0 rounded-full border border-emerald-300/35 bg-emerald-950/70 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-900"
-      >
+      <button id="btnHeaderCode" type="button" class="shrink-0 rounded-full border border-emerald-300/35 bg-emerald-950/70 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-900">
         Código sala
       </button>
     </div>
   </header>
 
-  <!-- Contenedor principal -->
   <main class="mx-auto w-full max-w-3xl space-y-4 px-4 pt-4 sm:px-6 sm:pt-5">
-    <!-- Toast de aviso -->
-    <div
-      id="toastBanner"
-      class="app-toast hidden rounded-2xl border border-forest/20 bg-forest px-4 py-3 text-sm font-medium text-white shadow-lg"
-      role="status"
-      aria-live="polite"
-    ></div>
+    <div id="toastBanner" class="app-toast hidden rounded-2xl border border-forest/20 bg-forest px-4 py-3 text-sm font-medium text-white shadow-lg" role="status" aria-live="polite"></div>
 
-    <!-- ==================== VISTA: INICIO ==================== -->
+    <!-- VISTA: INICIO -->
     <section id="view-inicio" class="space-y-4">
-      <!-- Subtítulo de empresa + selector Obra / Cuenta activa -->
       <div class="rounded-3xl border border-line bg-cardbg p-4 shadow-sm sm:p-5">
         <p id="inicioSubtitle" class="text-sm font-medium text-muted">Las cuentas de tus obras.</p>
         <div class="mt-3">
-          <label for="inicioAccountSelect" class="block text-[11px] font-bold uppercase tracking-wider text-muted">
-            OBRA / CUENTA ACTIVA
-          </label>
+          <label for="inicioAccountSelect" class="block text-[11px] font-bold uppercase tracking-wider text-muted">OBRA / CUENTA ACTIVA</label>
           <div class="relative mt-1.5">
-            <select
-              id="inicioAccountSelect"
-              class="w-full appearance-none rounded-2xl border border-line bg-cream px-4 py-3 pr-10 text-sm font-semibold text-ink outline-none transition focus:border-forest"
-            ></select>
+            <select id="inicioAccountSelect" class="w-full appearance-none rounded-2xl border border-line bg-cream px-4 py-3 pr-10 text-sm font-semibold text-ink outline-none transition focus:border-forest"></select>
             <svg class="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
@@ -118,16 +80,11 @@
         </div>
       </div>
 
-      <!-- Tarjeta verde oscura -->
       <div class="rounded-[28px] bg-gradient-to-br from-forest to-forestDark p-6 text-white shadow-md sm:p-7">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <p id="cardAccountTitle" class="text-sm font-medium text-emerald-100/90">
-              Disponible · Caja General
-            </p>
-            <p id="cardBalance" class="mt-2 text-4xl font-bold tracking-tight tabular-nums sm:text-5xl">
-              0,00 €
-            </p>
+            <p id="cardAccountTitle" class="text-sm font-medium text-emerald-100/90">Disponible · Caja General</p>
+            <p id="cardBalance" class="mt-2 text-4xl font-bold tracking-tight tabular-nums sm:text-5xl">0,00 €</p>
           </div>
           <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
             <svg class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -135,116 +92,68 @@
             </svg>
           </div>
         </div>
-
         <div class="my-5 h-px bg-white/15"></div>
-
         <div class="grid grid-cols-2 gap-4">
           <div>
             <p class="text-xs font-medium text-emerald-100/80">Entradas</p>
-            <p id="cardIncome" class="mt-1 text-xl font-bold text-emerald-300 tabular-nums sm:text-2xl">
-              +0,00 €
-            </p>
+            <p id="cardIncome" class="mt-1 text-xl font-bold text-emerald-300 tabular-nums sm:text-2xl">+0,00 €</p>
           </div>
           <div class="text-right">
             <p class="text-xs font-medium text-emerald-100/80">Salidas</p>
-            <p id="cardExpense" class="mt-1 text-xl font-bold text-rose-300 tabular-nums sm:text-2xl">
-              -0,00 €
-            </p>
+            <p id="cardExpense" class="mt-1 text-xl font-bold text-rose-300 tabular-nums sm:text-2xl">-0,00 €</p>
           </div>
         </div>
-
         <div class="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100/90">
           <div class="flex items-center gap-2">
             <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-            <span>Facturas inmutables con fecha y hora</span>
+            <span id="liveStatusText">Modo códigos · Sin servidor externo</span>
           </div>
           <span id="cardCount" class="font-medium tabular-nums">0 movimientos</span>
         </div>
       </div>
 
-      <!-- Dos tarjetas grandes: Entrada y Gasto -->
       <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
-        <button
-          id="btnOpenIncome"
-          type="button"
-          class="flex flex-col items-start rounded-3xl border border-line bg-cardbg p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-forest/40 active:scale-[0.99]"
-        >
-          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-forestSoft text-2xl font-bold text-forest">
-            +
-          </span>
+        <button id="btnOpenIncome" type="button" class="flex flex-col items-start rounded-3xl border border-line bg-cardbg p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-forest/40 active:scale-[0.99]">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-forestSoft text-2xl font-bold text-forest">+</span>
           <span class="mt-4 text-lg font-bold text-ink">Entrada</span>
           <span class="mt-0.5 text-xs text-muted sm:text-sm">Añadir ingreso</span>
         </button>
-
-        <button
-          id="btnOpenExpense"
-          type="button"
-          class="flex flex-col items-start rounded-3xl border border-line bg-cardbg p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-roseText/40 active:scale-[0.99]"
-        >
-          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-roseSoft text-2xl font-bold text-roseText">
-            −
-          </span>
+        <button id="btnOpenExpense" type="button" class="flex flex-col items-start rounded-3xl border border-line bg-cardbg p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-roseText/40 active:scale-[0.99]">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-roseSoft text-2xl font-bold text-roseText">−</span>
           <span class="mt-4 text-lg font-bold text-ink">Gasto</span>
           <span class="mt-0.5 text-xs text-muted sm:text-sm">Registrar factura</span>
         </button>
       </div>
 
-      <!-- Últimos movimientos -->
       <div class="rounded-3xl border border-line bg-cardbg p-4 shadow-sm sm:p-6">
         <div class="flex items-center justify-between gap-3">
           <h2 class="text-xl font-bold text-ink">Últimos movimientos</h2>
-          <button
-            id="btnInicioCsv"
-            type="button"
-            class="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-cream px-4 py-2 text-sm font-semibold text-ink transition hover:border-forest hover:bg-forestSoft hover:text-forest"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-            </svg>
+          <button id="btnInicioCsv" type="button" class="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-cream px-4 py-2 text-sm font-semibold text-ink transition hover:border-forest hover:bg-forestSoft hover:text-forest">
             CSV
           </button>
         </div>
-
         <div class="mt-3.5">
-          <input
-            id="searchMovements"
-            type="search"
-            placeholder="Buscar concepto, FAC-0001..."
-            class="w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink placeholder:text-muted outline-none transition focus:border-forest"
-          />
+          <input id="searchMovements" type="search" placeholder="Buscar concepto, FAC-0001..." class="w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink placeholder:text-muted outline-none transition focus:border-forest" />
         </div>
-
         <div id="categoryChips" class="no-scrollbar mt-3 flex flex-nowrap gap-2 overflow-x-auto pb-1"></div>
-
         <div id="movementsContainer" class="mt-4 space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- ==================== VISTA: ESTADÍSTICAS ==================== -->
+    <!-- VISTA: ESTADÍSTICAS -->
     <section id="view-estadisticas" class="hidden space-y-4">
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h2 class="text-2xl font-bold text-ink">Estadísticas del mes</h2>
-        <p class="mt-1 text-sm text-muted">Filtra por obra y mes para ver el balance exacto.</p>
-
         <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label for="statsMonthInput" class="block text-xs font-bold uppercase tracking-wider text-muted">Mes</label>
-            <input
-              id="statsMonthInput"
-              type="month"
-              class="mt-1.5 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest"
-            />
+            <input id="statsMonthInput" type="month" class="mt-1.5 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest" />
           </div>
           <div>
             <label for="statsAccountSelect" class="block text-xs font-bold uppercase tracking-wider text-muted">OBRA / CUENTA</label>
-            <select
-              id="statsAccountSelect"
-              class="mt-1.5 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest"
-            ></select>
+            <select id="statsAccountSelect" class="mt-1.5 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest"></select>
           </div>
         </div>
-
-        <!-- 4 tarjetas de resumen -->
         <div class="mt-4 grid grid-cols-2 gap-3">
           <div class="rounded-2xl border border-emerald-200/80 bg-forestSoft/70 p-4">
             <p class="text-[11px] font-bold uppercase tracking-wider text-forest">INGRESOS</p>
@@ -263,8 +172,6 @@
             <p id="statReceipts" class="mt-1.5 text-2xl font-bold text-ink tabular-nums">0</p>
           </div>
         </div>
-
-        <!-- Barra Ingresos vs Gastos -->
         <div class="mt-5 rounded-2xl border border-line bg-cream p-4">
           <p class="text-xs font-bold uppercase tracking-wider text-muted">INGRESOS VS GASTOS</p>
           <div class="mt-3 space-y-3">
@@ -290,1402 +197,114 @@
         </div>
       </div>
 
-      <!-- Gastos por categoría -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h3 class="text-lg font-bold text-ink">Gastos por categoría</h3>
-        <p class="mt-0.5 text-xs text-muted">Distribución del mes y obra seleccionada.</p>
         <div id="statsCategoryList" class="mt-4 space-y-3"></div>
       </div>
 
-      <!-- Resumen por socio -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h3 class="text-lg font-bold text-ink">Resumen por socio</h3>
-        <p class="mt-0.5 text-xs text-muted">Movimientos asignados a cada socio en este mes.</p>
         <div id="statsPartnerList" class="mt-4 space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- ==================== VISTA: CONFIGURACIÓN ==================== -->
+    <!-- VISTA: CONFIGURACIÓN -->
     <section id="view-config" class="hidden space-y-4">
-      <!-- Datos de la empresa -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h2 class="text-xl font-bold text-ink">Datos de la empresa</h2>
-        <p class="mt-0.5 text-xs text-muted">Personaliza el nombre y subtítulo de la app.</p>
-
         <form id="companyForm" class="mt-4 space-y-3.5">
           <div>
             <label for="companyNameInput" class="block text-xs font-semibold text-muted">Nombre de la empresa</label>
-            <input
-              id="companyNameInput"
-              type="text"
-              required
-              class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-medium text-ink outline-none focus:border-forest"
-            />
+            <input id="companyNameInput" type="text" required class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-medium text-ink outline-none focus:border-forest" />
           </div>
           <div>
             <label for="companySubtitleInput" class="block text-xs font-semibold text-muted">Subtítulo</label>
-            <input
-              id="companySubtitleInput"
-              type="text"
-              required
-              class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-medium text-ink outline-none focus:border-forest"
-            />
+            <input id="companySubtitleInput" type="text" required class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-medium text-ink outline-none focus:border-forest" />
           </div>
-          <button
-            type="submit"
-            class="w-full rounded-2xl bg-forest py-3.5 text-sm font-bold text-white transition hover:bg-forestDark"
-          >
-            Guardar datos
-          </button>
+          <button type="submit" class="w-full rounded-2xl bg-forest py-3.5 text-sm font-bold text-white transition hover:bg-forestDark">Guardar datos</button>
         </form>
       </div>
 
-      <!-- Acceso de socios / Código de sala (en tiempo real) -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-xl font-bold text-ink">Acceso de socios / Código de sala</h2>
-            <p class="mt-0.5 text-xs text-muted">Comparte el código para sincronizar en tiempo real.</p>
+            <p class="mt-0.5 text-xs text-muted">Cada código guarda su propia sala en este dispositivo y puedes pasar copias entre equipos.</p>
           </div>
-          <span id="configSyncBadge" class="rounded-full border border-line bg-cream px-3 py-1 text-xs font-semibold text-muted">
-            Demo local
-          </span>
+          <span id="configSyncBadge" class="rounded-full border border-forest/20 bg-forestSoft px-3 py-1 text-xs font-semibold text-forest">Modo códigos</span>
         </div>
 
         <div class="mt-4 space-y-3">
           <div class="flex flex-col gap-2 sm:flex-row">
-            <input
-              id="roomCodeInput"
-              type="text"
-              placeholder="UNION-1234-5678"
-              class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 font-mono text-sm font-bold uppercase text-ink outline-none focus:border-forest"
-            />
-            <button
-              id="btnCopyRoomCode"
-              type="button"
-              class="rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink transition hover:border-forest hover:bg-forestSoft hover:text-forest"
-            >
-              Copiar
-            </button>
-            <button
-              id="btnJoinRoomCode"
-              type="button"
-              class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white transition hover:bg-forestDark"
-            >
-              Entrar / Unirse
-            </button>
+            <input id="roomCodeInput" type="text" placeholder="UNION-1100-2859" class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 font-mono text-sm font-bold uppercase text-ink outline-none focus:border-forest" />
+            <button id="btnCopyRoomCode" type="button" class="rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink hover:border-forest">Copiar</button>
+            <button id="btnJoinRoomCode" type="button" class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white hover:bg-forestDark">Entrar / Cambiar</button>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button
-              id="btnGenerateNewRoom"
-              type="button"
-              class="rounded-xl border border-line bg-cream px-3.5 py-2 text-xs font-semibold text-ink hover:border-forest"
-            >
-              Generar código nuevo
-            </button>
-            <button
-              id="btnToggleFirebasePanel"
-              type="button"
-              class="rounded-xl bg-forestSoft px-3.5 py-2 text-xs font-semibold text-forest hover:bg-forest hover:text-white"
-            >
-              Credenciales Firebase (Firestore)
-            </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnGenerateNewRoom" type="button" class="rounded-xl border border-line bg-cream px-3.5 py-2 text-xs font-semibold text-ink hover:border-forest">Generar código nuevo</button>
+            <button id="btnExportRoomCode" type="button" class="rounded-xl bg-forestSoft px-3.5 py-2 text-xs font-semibold text-forest hover:bg-forest hover:text-white">Copiar paquete de sala</button>
           </div>
 
-          <!-- Formulario colapsable Firebase -->
-          <form id="firebasePanel" class="hidden space-y-2.5 rounded-2xl border border-line bg-cream p-4">
-            <p class="text-xs font-semibold text-ink">
-              Sincronización en vivo en <code class="font-mono">companies/{code}</code>
-            </p>
-            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <input id="fbApiKey" type="text" placeholder="apiKey" class="rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs outline-none focus:border-forest" />
-              <input id="fbAuthDomain" type="text" placeholder="authDomain" class="rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs outline-none focus:border-forest" />
-              <input id="fbProjectId" type="text" placeholder="projectId" class="rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs outline-none focus:border-forest" />
-              <input id="fbStorageBucket" type="text" placeholder="storageBucket" class="rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs outline-none focus:border-forest" />
-              <input id="fbMessagingSenderId" type="text" placeholder="messagingSenderId" class="rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs outline-none focus:border-forest" />
-              <input id="fbAppId" type="text" placeholder="appId" class="rounded-xl border border-line bg-white px-3 py-2 font-mono text-xs outline-none focus:border-forest" />
-            </div>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="submit" class="rounded-xl bg-forest px-4 py-2 text-xs font-bold text-white hover:bg-forestDark">
-                Conectar Firestore
-              </button>
-              <button id="btnDisconnectFirebase" type="button" class="rounded-xl border border-line bg-white px-4 py-2 text-xs font-semibold text-ink">
-                Usar demo local
-              </button>
-            </div>
-          </form>
+          <div class="space-y-2 rounded-2xl border border-line bg-cream p-3.5">
+            <label for="roomBundleInput" class="block text-xs font-semibold text-ink">Importar paquete de otro dispositivo</label>
+            <textarea id="roomBundleInput" rows="3" placeholder="Pega aquí el paquete exportado de la sala..." class="w-full rounded-xl border border-line bg-white p-2.5 font-mono text-xs text-ink outline-none focus:border-forest"></textarea>
+            <button id="btnImportRoomCode" type="button" class="rounded-xl bg-forest px-4 py-2 text-xs font-bold text-white hover:bg-forestDark">Cargar paquete</button>
+          </div>
         </div>
       </div>
 
-      <!-- Obras / Cuentas -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h2 class="text-xl font-bold text-ink">Obras / Cuentas</h2>
-        <p class="mt-0.5 text-xs text-muted">Lleva cada obra o reforma por separado.</p>
-
         <label class="mt-3.5 flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-medium text-ink">
           <span>Mostrar opción "Todas las obras"</span>
           <input id="showAllAccountsToggle" type="checkbox" class="h-4 w-4 accent-forest" />
         </label>
-
         <form id="addAccountForm" class="mt-3 flex gap-2">
-          <input
-            id="newAccountInput"
-            type="text"
-            required
-            placeholder="Ej. Obra Calle Mayor"
-            class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-forest"
-          />
-          <button
-            type="submit"
-            class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white transition hover:bg-forestDark"
-          >
-            Añadir
-          </button>
+          <input id="newAccountInput" type="text" required placeholder="Ej. Obra Calle Mayor" class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-forest" />
+          <button type="submit" class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white hover:bg-forestDark">Añadir</button>
         </form>
-
         <div id="configAccountsList" class="mt-3.5 space-y-2"></div>
       </div>
 
-      <!-- Socios -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h2 class="text-xl font-bold text-ink">Socios</h2>
-        <p class="mt-0.5 text-xs text-muted">Sin socios precargados. Añade los que necesites.</p>
-
         <form id="addPartnerForm" class="mt-3.5 flex gap-2">
-          <input
-            id="newPartnerInput"
-            type="text"
-            required
-            placeholder="Nombre del socio..."
-            class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-forest"
-          />
-          <button
-            type="submit"
-            class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white transition hover:bg-forestDark"
-          >
-            Añadir
-          </button>
+          <input id="newPartnerInput" type="text" required placeholder="Nombre del socio..." class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-forest" />
+          <button type="submit" class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white hover:bg-forestDark">Añadir</button>
         </form>
-
         <div id="configPartnersList" class="mt-3.5 space-y-2"></div>
       </div>
 
-      <!-- Categorías -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h2 class="text-xl font-bold text-ink">Categorías</h2>
-        <p class="mt-0.5 text-xs text-muted">Edita las categorías para tus ingresos y gastos.</p>
-
         <form id="addCategoryForm" class="mt-3.5 flex gap-2">
-          <input
-            id="newCategoryInput"
-            type="text"
-            required
-            placeholder="Nueva categoría..."
-            class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-forest"
-          />
-          <button
-            type="submit"
-            class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white transition hover:bg-forestDark"
-          >
-            Añadir
-          </button>
+          <input id="newCategoryInput" type="text" required placeholder="Nueva categoría..." class="flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-forest" />
+          <button type="submit" class="rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-white hover:bg-forestDark">Añadir</button>
         </form>
-
         <div id="configCategoriesList" class="mt-3.5 space-y-2"></div>
       </div>
 
-      <!-- Datos y copias -->
       <div class="rounded-3xl border border-line bg-cardbg p-5 shadow-sm sm:p-6">
         <h2 class="text-xl font-bold text-ink">Datos y copias</h2>
         <div class="mt-4 space-y-2.5">
-          <button
-            id="btnExportAllCsv"
-            type="button"
-            class="w-full rounded-2xl border border-line bg-cream py-3.5 text-sm font-bold text-ink transition hover:border-forest hover:bg-forestSoft hover:text-forest"
-          >
-            Exportar todo a CSV (Excel)
-          </button>
-          <button
-            id="btnResetAll"
-            type="button"
-            class="w-full rounded-2xl border border-rose-200 bg-roseSoft/80 py-3.5 text-sm font-bold text-roseText transition hover:bg-roseText hover:text-white"
-          >
-            Borrar todo y reiniciar a 0
-          </button>
+          <button id="btnExportAllCsv" type="button" class="w-full rounded-2xl border border-line bg-cream py-3.5 text-sm font-bold text-ink hover:border-forest hover:bg-forestSoft hover:text-forest">Exportar todo a CSV (Excel)</button>
+          <button id="btnResetAll" type="button" class="w-full rounded-2xl border border-rose-200 bg-roseSoft/80 py-3.5 text-sm font-bold text-roseText hover:bg-roseText hover:text-white">Borrar todo y reiniciar a 0</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Barra inferior fija -->
   <nav aria-label="Navegación principal" class="nav-bar fixed bottom-0 inset-x-0 border-t border-line bg-cardbg/95 backdrop-blur">
     <div class="mx-auto flex max-w-3xl items-center justify-around px-2 py-2">
       <button id="navInicio" type="button" class="flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 text-forest">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-        </svg>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" /></svg>
         <span class="text-[11px] font-semibold">Inicio</span>
       </button>
-
-      <button
-        id="navPlus"
-        type="button"
-        aria-label="Registrar comprobante"
-        class="mx-2 flex h-12 w-14 items-center justify-center rounded-2xl bg-forest text-2xl font-semibold text-white shadow-md transition hover:bg-forestDark active:scale-95"
-      >
-        +
-      </button>
-
+      <button id="navPlus" type="button" aria-label="Registrar comprobante" class="mx-2 flex h-12 w-14 items-center justify-center rounded-2xl bg-forest text-2xl font-semibold text-white shadow-md hover:bg-forestDark active:scale-95">+</button>
       <button id="navStats" type="button" class="flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 text-muted">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V9m6 10V5m6 14v-7m4 7H2" />
-        </svg>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V9m6 10V5m6 14v-7m4 7H2" /></svg>
         <span class="text-[11px] font-semibold">Estadísticas</span>
       </button>
-
       <button id="navConfig" type="button" class="flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 text-muted">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-        <span class="text-[11px] font-semibold">Config.</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ==================== MODAL: REGISTRO (OCULTO POR DEFECTO) ==================== -->
-  <div id="modalRegister" class="app-modal fixed inset-0 hidden items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4">
-    <div class="w-full max-w-lg rounded-t-3xl bg-cardbg p-6 shadow-2xl sm:rounded-3xl">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-bold text-ink">Registrar comprobante</h3>
-        <button id="btnCloseRegister" type="button" aria-label="Cerrar" class="rounded-xl p-2 text-muted hover:bg-cream">✕</button>
-      </div>
-
-      <div class="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-cream p-1">
-        <button id="tabIncome" type="button" class="rounded-xl bg-forest py-2.5 text-sm font-bold text-white">
-          + Entrada
-        </button>
-        <button id="tabExpense" type="button" class="rounded-xl py-2.5 text-sm font-bold text-muted">
-          - Gasto
-        </button>
-      </div>
-
-      <form id="registerForm" class="mt-4 space-y-3.5">
-        <div>
-          <label for="regAccount" class="block text-xs font-semibold text-muted">Obra / Cuenta</label>
-          <select id="regAccount" class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest"></select>
-        </div>
-
-        <div>
-          <label for="regConcept" class="block text-xs font-semibold text-muted">Concepto</label>
-          <input id="regConcept" type="text" required placeholder="Ej. Compra de tejas o abono cliente" class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-forest" />
-        </div>
-
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label for="regAmount" class="block text-xs font-semibold text-muted">Importe (€)</label>
-            <input id="regAmount" type="number" step="0.01" min="0.01" required placeholder="0,00" class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink tabular-nums outline-none focus:border-forest" />
-          </div>
-          <div>
-            <label for="regDate" class="block text-xs font-semibold text-muted">Fecha contable</label>
-            <input id="regDate" type="date" required class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label for="regCategory" class="block text-xs font-semibold text-muted">Categoría</label>
-            <select id="regCategory" class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest"></select>
-          </div>
-          <div>
-            <label for="regPartner" class="block text-xs font-semibold text-muted">Socio (opcional)</label>
-            <select id="regPartner" class="mt-1 w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-forest"></select>
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          class="w-full rounded-2xl bg-forest py-3.5 text-sm font-bold text-white shadow transition hover:bg-forestDark"
-        >
-          Guardar comprobante inmutable
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: DETALLE DE FACTURA ==================== -->
-  <div id="modalDetail" class="app-modal fixed inset-0 hidden items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4">
-    <div class="w-full max-w-md rounded-t-3xl bg-cardbg p-6 shadow-2xl sm:rounded-3xl">
-      <div class="flex items-center justify-between">
-        <span id="detailCode" class="rounded-full bg-forestSoft px-3 py-1 text-xs font-bold text-forest">FAC-0001</span>
-        <button id="btnCloseDetail" type="button" class="rounded-xl p-2 text-muted hover:bg-cream">✕</button>
-      </div>
-      <h3 id="detailConcept" class="mt-3 text-lg font-bold text-ink"></h3>
-      <div id="detailRows" class="mt-3 space-y-2 rounded-2xl border border-line bg-cream p-4 text-xs"></div>
-      <p id="detailWindowMsg" class="mt-3 text-xs font-medium text-muted"></p>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <button id="btnDeleteDetail" type="button" class="hidden flex-1 rounded-2xl border border-rose-200 bg-roseSoft px-3 py-2.5 text-xs font-bold text-roseText hover:bg-roseText hover:text-white">
-          Eliminar (&lt; 60 min)
-        </button>
-        <button id="btnRectifyDetail" type="button" class="flex-1 rounded-2xl bg-forest px-3 py-2.5 text-xs font-bold text-white hover:bg-forestDark">
-          Emitir rectificativa
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: CONFIRMACIÓN ==================== -->
-  <div id="modalConfirm" class="app-modal fixed inset-0 hidden items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4">
-    <div class="w-full max-w-sm rounded-t-3xl bg-cardbg p-6 shadow-2xl sm:rounded-3xl">
-      <h3 id="confirmTitle" class="text-lg font-bold text-ink">Confirmar</h3>
-      <p id="confirmDesc" class="mt-2 text-sm text-muted"></p>
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="btnConfirmCancel" type="button" class="rounded-2xl border border-line bg-cream px-4 py-2.5 text-xs font-semibold text-ink">
-          Cancelar
-        </button>
-        <button id="btnConfirmOk" type="button" class="rounded-2xl bg-roseText px-4 py-2.5 text-xs font-bold text-white">
-          Confirmar
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script type="module">
-    import { initializeApp, getApps, deleteApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      onSnapshot,
-      serverTimestamp,
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
-
-    (function () {
-      const STORAGE_KEY = 'union_conta_video_v1';
-      const FB_CFG_KEY = 'union_fb_cfg_video_v1';
-      const ONE_HOUR_MS = 60 * 60 * 1000;
-      const DEFAULT_CATEGORIES = ['Materiales', 'Mano de obra', 'Tejados', 'Reformas', 'Certificación', 'Otros'];
-      const CODE_REGEX = /^UNION-\d{4}-\d{4}$/;
-
-      let currentView = 'inicio';
-      let currentChip = 'Todas';
-      let registerType = 'income';
-      let selectedMovementId = null;
-      let confirmCallback = null;
-      let toastTimer = null;
-
-      let db = null;
-      let unsubscribeRoom = null;
-      let isLiveSync = false;
-      let applyingRemote = false;
-
-      function generateRoomCode() {
-        const a = String(Math.floor(1000 + Math.random() * 9000));
-        const b = String(Math.floor(1000 + Math.random() * 9000));
-        return `UNION-${a}-${b}`;
-      }
-
-      function todayIsoDate() {
-        const now = new Date();
-        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-      }
-
-      function currentMonthKey() {
-        const now = new Date();
-        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      }
-
-      function escapeHtml(value) {
-        return String(value ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function formatEur(amount, withSign = false) {
-        const num = Number(amount) || 0;
-        const abs = Math.abs(num).toLocaleString('es-ES', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        });
-        if (withSign) {
-          if (num > 0) return `+${abs} €`;
-          if (num < 0) return `-${abs} €`;
-        }
-        return `${num < 0 ? '-' : ''}${abs} €`;
-      }
-
-      function formatDateTime(iso) {
-        const d = new Date(iso);
-        if (Number.isNaN(d.getTime())) return String(iso || '');
-        return d.toLocaleString('es-ES', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        });
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('toastBanner');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
-      }
-
-      function createInitialState(roomCode) {
-        const code = roomCode && CODE_REGEX.test(roomCode) ? roomCode : generateRoomCode();
-        return {
-          companyName: 'Tejados y Reformas La Unión',
-          companySubtitle: 'Las cuentas de tus obras.',
-          roomCode: code,
-          showAllAccountsOption: true,
-          activeAccountId: 'acc-caja-general',
-          activePartnerId: null,
-          invoiceCounter: 0,
-          accounts: [{ id: 'acc-caja-general', name: 'Caja General' }],
-          partners: [],
-          categories: [...DEFAULT_CATEGORIES],
-          movements: [],
-        };
-      }
-
-      function normalizeState(raw, fallbackCode) {
-        const code =
-          typeof raw?.roomCode === 'string' && CODE_REGEX.test(raw.roomCode.trim().toUpperCase())
-            ? raw.roomCode.trim().toUpperCase()
-            : fallbackCode;
-        const accounts =
-          Array.isArray(raw?.accounts) && raw.accounts.length > 0
-            ? raw.accounts
-            : [{ id: 'acc-caja-general', name: 'Caja General' }];
-        const categories =
-          Array.isArray(raw?.categories) && raw.categories.length > 0
-            ? raw.categories
-            : [...DEFAULT_CATEGORIES];
-
-        return {
-          companyName: String(raw?.companyName || 'Tejados y Reformas La Unión').trim() || 'Tejados y Reformas La Unión',
-          companySubtitle: String(raw?.companySubtitle || 'Las cuentas de tus obras.').trim() || 'Las cuentas de tus obras.',
-          roomCode: code,
-          showAllAccountsOption: raw?.showAllAccountsOption !== false,
-          activeAccountId: accounts.some((a) => a.id === raw?.activeAccountId) ? raw.activeAccountId : accounts[0].id,
-          activePartnerId: raw?.activePartnerId || null,
-          invoiceCounter: Number(raw?.invoiceCounter) || 0,
-          accounts,
-          partners: Array.isArray(raw?.partners) ? raw.partners : [],
-          categories,
-          movements: Array.isArray(raw?.movements) ? raw.movements : [],
-        };
-      }
-
-      function loadLocalState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createInitialState();
-          return normalizeState(JSON.parse(raw), generateRoomCode());
-        } catch (_) {
-          return createInitialState();
-        }
-      }
-
-      let state = loadLocalState();
-
-      function saveLocalState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (_) {}
-      }
-
-      function loadFirebaseConfig() {
-        try {
-          const raw = localStorage.getItem(FB_CFG_KEY);
-          if (!raw) return null;
-          const cfg = JSON.parse(raw);
-          if (cfg && cfg.apiKey && cfg.projectId && cfg.appId) return cfg;
-          return null;
-        } catch (_) {
-          return null;
-        }
-      }
-
-      function populateFirebaseInputs() {
-        const cfg = loadFirebaseConfig() || {};
-        document.getElementById('fbApiKey').value = cfg.apiKey || '';
-        document.getElementById('fbAuthDomain').value = cfg.authDomain || '';
-        document.getElementById('fbProjectId').value = cfg.projectId || '';
-        document.getElementById('fbStorageBucket').value = cfg.storageBucket || '';
-        document.getElementById('fbMessagingSenderId').value = cfg.messagingSenderId || '';
-        document.getElementById('fbAppId').value = cfg.appId || '';
-      }
-
-      async function persistState(options = {}) {
-        saveLocalState();
-        if (!db || applyingRemote || options.skipRemote) return;
-        try {
-          const ref = doc(db, 'companies', state.roomCode);
-          const payload = { ...state, updatedAt: serverTimestamp() };
-          if (options.isNew) payload.createdAt = serverTimestamp();
-          await setDoc(ref, payload, { merge: true });
-        } catch (_) {
-          showToast('Error al sincronizar con Firestore.');
-        }
-      }
-
-      function subscribeRoom(code, createIfMissing = false) {
-        if (typeof unsubscribeRoom === 'function') {
-          unsubscribeRoom();
-          unsubscribeRoom = null;
-        }
-        if (!db) {
-          isLiveSync = false;
-          renderSyncBadges();
-          return;
-        }
-        const ref = doc(db, 'companies', code);
-        isLiveSync = true;
-        renderSyncBadges();
-
-        if (createIfMissing) {
-          getDoc(ref)
-            .then((snap) => {
-              if (!snap.exists()) {
-                state = createInitialState(code);
-                return persistState({ isNew: true });
-              }
-              return null;
-            })
-            .catch(() => {});
-        }
-
-        unsubscribeRoom = onSnapshot(
-          ref,
-          (snap) => {
-            if (!snap.exists()) return;
-            applyingRemote = true;
-            try {
-              state = normalizeState(snap.data(), code);
-              saveLocalState();
-              renderAll();
-            } finally {
-              applyingRemote = false;
-            }
-          },
-          () => {
-            isLiveSync = false;
-            renderSyncBadges();
-            showToast('No se pudo escuchar la sala en Firestore.');
-          }
-        );
-      }
-
-      async function connectFirebase() {
-        const cfg = loadFirebaseConfig();
-        if (typeof unsubscribeRoom === 'function') {
-          unsubscribeRoom();
-          unsubscribeRoom = null;
-        }
-        db = null;
-        isLiveSync = false;
-
-        if (!cfg) {
-          renderSyncBadges();
-          return;
-        }
-        try {
-          for (const app of getApps()) await deleteApp(app);
-          const app = initializeApp(cfg);
-          const auth = getAuth(app);
-          await signInAnonymously(auth);
-          db = getFirestore(app);
-          subscribeRoom(state.roomCode, true);
-          showToast(`Conectado a ${state.roomCode}`);
-        } catch (_) {
-          db = null;
-          isLiveSync = false;
-          renderSyncBadges();
-          showToast('Revisa las credenciales de Firebase.');
-        }
-      }
-
-      function getActiveAccount() {
-        return state.accounts.find((a) => a.id === state.activeAccountId) || state.accounts[0];
-      }
-
-      function nextInvoiceCode() {
-        state.invoiceCounter += 1;
-        return 'FAC-' + String(state.invoiceCounter).padStart(4, '0');
-      }
-
-      function getDeletionInfo(createdAtIso) {
-        const diff = Date.now() - new Date(createdAtIso).getTime();
-        const remaining = ONE_HOUR_MS - diff;
-        return {
-          canDelete: !Number.isNaN(diff) && remaining > 0,
-          minutesLeft: Math.max(1, Math.ceil(remaining / 60000)),
-        };
-      }
-
-      function openConfirm(title, desc, okLabel, cb) {
-        document.getElementById('confirmTitle').textContent = title;
-        document.getElementById('confirmDesc').textContent = desc;
-        document.getElementById('btnConfirmOk').textContent = okLabel || 'Confirmar';
-        confirmCallback = cb;
-        const modal = document.getElementById('modalConfirm');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeConfirm() {
-        confirmCallback = null;
-        const modal = document.getElementById('modalConfirm');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      function switchView(view) {
-        currentView = view;
-        document.getElementById('view-inicio').classList.toggle('hidden', view !== 'inicio');
-        document.getElementById('view-estadisticas').classList.toggle('hidden', view !== 'estadisticas');
-        document.getElementById('view-config').classList.toggle('hidden', view !== 'config');
-
-        document.getElementById('navInicio').className = `flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 ${view === 'inicio' ? 'text-forest' : 'text-muted'}`;
-        document.getElementById('navStats').className = `flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 ${view === 'estadisticas' ? 'text-forest' : 'text-muted'}`;
-        document.getElementById('navConfig').className = `flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 ${view === 'config' ? 'text-forest' : 'text-muted'}`;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function renderSyncBadges() {
-        const partner = state.partners.find((p) => p.id === state.activePartnerId);
-        const partnerTxt = partner ? `Socio: ${partner.name}` : 'Sin socio activo';
-        const modeTxt = isLiveSync ? `En vivo · ${state.roomCode}` : `Demo local · ${state.roomCode}`;
-        document.getElementById('headerSyncMeta').textContent = `${modeTxt} · ${partnerTxt}`;
-
-        const badge = document.getElementById('configSyncBadge');
-        if (isLiveSync) {
-          badge.textContent = 'Firestore en vivo';
-          badge.className = 'rounded-full border border-forest/20 bg-forestSoft px-3 py-1 text-xs font-semibold text-forest';
-        } else {
-          badge.textContent = 'Demo local';
-          badge.className = 'rounded-full border border-line bg-cream px-3 py-1 text-xs font-semibold text-muted';
-        }
-      }
-
-      function renderInicio() {
-        document.getElementById('headerCompanyName').textContent = state.companyName;
-        document.getElementById('inicioSubtitle').textContent = state.companySubtitle;
-
-        const activeAcc = getActiveAccount();
-        const sel = document.getElementById('inicioAccountSelect');
-        sel.innerHTML = state.accounts
-          .map((a) => `<option value="${escapeHtml(a.id)}" ${a.id === activeAcc.id ? 'selected' : ''}>${escapeHtml(a.name)}</option>`)
-          .join('');
-
-        const movs = state.movements.filter((m) => m.accountId === activeAcc.id);
-        let inc = 0;
-        let exp = 0;
-        for (const m of movs) {
-          if (m.type === 'income') inc += m.amount;
-          else exp += m.amount;
-        }
-        document.getElementById('cardAccountTitle').textContent = `Disponible · ${activeAcc.name}`;
-        document.getElementById('cardBalance').textContent = formatEur(inc - exp, false);
-        document.getElementById('cardIncome').textContent = `+${formatEur(inc, false)}`;
-        document.getElementById('cardExpense').textContent = `-${formatEur(exp, false)}`;
-        document.getElementById('cardCount').textContent = `${movs.length} ${movs.length === 1 ? 'movimiento' : 'movimientos'}`;
-
-        if (currentChip !== 'Todas' && !state.categories.includes(currentChip)) {
-          currentChip = 'Todas';
-        }
-        const chips = ['Todas', ...state.categories];
-        document.getElementById('categoryChips').innerHTML = chips
-          .map((c) => {
-            const active = c === currentChip;
-            return `<button type="button" data-chip="${escapeHtml(c)}" class="chip-btn shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
-              active ? 'bg-forest text-white' : 'border border-line bg-cream text-ink hover:border-forest'
-            }">${escapeHtml(c)}</button>`;
-          })
-          .join('');
-
-        const q = (document.getElementById('searchMovements').value || '').trim().toLowerCase();
-        const filtered = movs.filter((m) => {
-          if (currentChip !== 'Todas' && m.category !== currentChip) return false;
-          if (!q) return true;
-          return (
-            String(m.concept).toLowerCase().includes(q) ||
-            String(m.code).toLowerCase().includes(q) ||
-            String(m.category).toLowerCase().includes(q)
-          );
-        });
-
-        const container = document.getElementById('movementsContainer');
-        if (filtered.length === 0) {
-          container.innerHTML = `
-            <div class="rounded-2xl border border-dashed border-line bg-cream/70 p-6 text-center">
-              <p class="text-sm font-semibold text-ink">Sin movimientos en esta cuenta</p>
-              <p class="mt-1 text-xs text-muted">Pulsa "Entrada", "Gasto" o el botón central (+) para registrar el primero.</p>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = filtered
-          .map((m) => {
-            const isInc = m.type === 'income';
-            return `
-              <button type="button" data-mov="${escapeHtml(m.id)}" class="mov-row flex w-full items-center justify-between gap-3 rounded-2xl border border-line bg-cream p-4 text-left transition hover:border-forest">
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="rounded-full bg-forestSoft px-2.5 py-0.5 text-[11px] font-bold text-forest">${escapeHtml(m.code)}</span>
-                    <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-semibold text-muted">${escapeHtml(m.category)}</span>
-                    ${m.isRectification ? '<span class="rounded-full bg-roseSoft px-2 py-0.5 text-[10px] font-bold text-roseText">RECTIFICATIVA</span>' : ''}
-                  </div>
-                  <p class="mt-1.5 truncate text-sm font-bold text-ink">${escapeHtml(m.concept)}</p>
-                  <p class="mt-0.5 text-xs text-muted">${formatDateTime(m.createdAt)}${m.partnerName ? ` · ${escapeHtml(m.partnerName)}` : ''}</p>
-                </div>
-                <div class="shrink-0 text-right">
-                  <p class="text-base font-bold tabular-nums ${isInc ? 'text-forest' : 'text-roseText'}">${isInc ? '+' : '-'}${formatEur(m.amount, false)}</p>
-                  <p class="text-[11px] text-muted">Ver detalle</p>
-                </div>
-              </button>
-            `;
-          })
-          .join('');
-      }
-
-      function renderStats() {
-        const monthInput = document.getElementById('statsMonthInput');
-        if (!monthInput.value) monthInput.value = currentMonthKey();
-        const selectedMonth = monthInput.value;
-
-        const statsSel = document.getElementById('statsAccountSelect');
-        const prevVal = statsSel.value;
-        const options = [];
-        if (state.showAllAccountsOption) {
-          options.push(`<option value="__ALL__">Todas las obras</option>`);
-        }
-        for (const a of state.accounts) {
-          options.push(`<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`);
-        }
-        statsSel.innerHTML = options.join('');
-        if (prevVal && [...statsSel.options].some((o) => o.value === prevVal)) {
-          statsSel.value = prevVal;
-        } else {
-          statsSel.value = state.showAllAccountsOption ? '__ALL__' : getActiveAccount().id;
-        }
-        const scope = statsSel.value;
-
-        const filtered = state.movements.filter((m) => {
-          const mKey = String(m.accountingDate || m.createdAt || '').slice(0, 7);
-          if (mKey !== selectedMonth) return false;
-          if (scope === '__ALL__') return true;
-          return m.accountId === scope;
-        });
-
-        let inc = 0;
-        let exp = 0;
-        const expByCat = new Map();
-        const countByPartner = new Map();
-
-        for (const m of filtered) {
-          if (m.type === 'income') inc += m.amount;
-          else {
-            exp += m.amount;
-            expByCat.set(m.category, (expByCat.get(m.category) || 0) + m.amount);
-          }
-          if (m.partnerId) {
-            countByPartner.set(m.partnerId, (countByPartner.get(m.partnerId) || 0) + 1);
-          }
-        }
-
-        document.getElementById('statIncome').textContent = `+${formatEur(inc, false)}`;
-        document.getElementById('statExpense').textContent = `-${formatEur(exp, false)}`;
-        document.getElementById('statBalance').textContent = formatEur(inc - exp, false);
-        document.getElementById('statReceipts').textContent = String(filtered.length);
-
-        const totalVolume = inc + exp;
-        const incPct = totalVolume > 0 ? Math.round((inc / totalVolume) * 100) : 0;
-        const expPct = totalVolume > 0 ? Math.round((exp / totalVolume) * 100) : 0;
-        document.getElementById('statIncomePct').textContent = `${incPct}%`;
-        document.getElementById('statExpensePct').textContent = `${expPct}%`;
-        document.getElementById('statIncomeBar').style.width = `${incPct}%`;
-        document.getElementById('statExpenseBar').style.width = `${expPct}%`;
-
-        const cats = state.categories.length > 0 ? state.categories : DEFAULT_CATEGORIES;
-        document.getElementById('statsCategoryList').innerHTML = cats
-          .map((cat) => {
-            const val = expByCat.get(cat) || 0;
-            const pct = exp > 0 ? Math.round((val / exp) * 100) : 0;
-            return `
-              <div>
-                <div class="flex items-center justify-between text-sm">
-                  <span class="font-semibold text-ink">${escapeHtml(cat)}</span>
-                  <span class="font-medium text-muted tabular-nums">${formatEur(val, false)} (${pct}%)</span>
-                </div>
-                <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-cream">
-                  <div class="h-full rounded-full bg-forest" style="width: ${pct}%"></div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-
-        const partnerBox = document.getElementById('statsPartnerList');
-        if (state.partners.length === 0) {
-          partnerBox.innerHTML = `
-            <div class="rounded-2xl border border-dashed border-line bg-cream/70 p-4 text-center text-xs text-muted">
-              Aún no has añadido socios en Configuración.
-            </div>
-          `;
-        } else {
-          partnerBox.innerHTML = state.partners
-            .map((p) => {
-              const cnt = countByPartner.get(p.id) || 0;
-              return `
-                <div class="flex items-center justify-between rounded-2xl border border-line bg-cream px-4 py-3 text-sm">
-                  <span class="font-semibold text-ink">${escapeHtml(p.name)}</span>
-                  <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-forest tabular-nums">${cnt} ${cnt === 1 ? 'movimiento' : 'movimientos'}</span>
-                </div>
-              `;
-            })
-            .join('');
-        }
-      }
-
-      function renderConfig() {
-        document.getElementById('companyNameInput').value = state.companyName;
-        document.getElementById('companySubtitleInput').value = state.companySubtitle;
-        document.getElementById('roomCodeInput').value = state.roomCode;
-        document.getElementById('showAllAccountsToggle').checked = state.showAllAccountsOption;
-
-        document.getElementById('configAccountsList').innerHTML = state.accounts
-          .map((acc) => {
-            const cnt = state.movements.filter((m) => m.accountId === acc.id).length;
-            const canRemove = state.accounts.length > 1;
-            return `
-              <div class="flex items-center justify-between gap-2 rounded-2xl border border-line bg-cream px-4 py-3">
-                <div>
-                  <p class="text-sm font-bold text-ink">${escapeHtml(acc.name)}</p>
-                  <p class="text-xs text-muted">${cnt} ${cnt === 1 ? 'movimiento' : 'movimientos'}</p>
-                </div>
-                ${
-                  canRemove
-                    ? `<button type="button" data-del-acc="${escapeHtml(acc.id)}" class="del-acc-btn rounded-xl border border-rose-200 bg-roseSoft px-3 py-1.5 text-xs font-bold text-roseText hover:bg-roseText hover:text-white">Quitar</button>`
-                    : ''
-                }
-              </div>
-            `;
-          })
-          .join('');
-
-        const partnersEl = document.getElementById('configPartnersList');
-        if (state.partners.length === 0) {
-          partnersEl.innerHTML = `<p class="rounded-2xl border border-dashed border-line bg-cream/70 p-4 text-center text-xs text-muted">No hay socios añadidos todavía.</p>`;
-        } else {
-          partnersEl.innerHTML = state.partners
-            .map((p) => {
-              const active = p.id === state.activePartnerId;
-              return `
-                <div class="flex items-center justify-between gap-2 rounded-2xl border ${active ? 'border-forest bg-forestSoft/50' : 'border-line bg-cream'} px-4 py-3">
-                  <button type="button" data-sel-partner="${escapeHtml(p.id)}" class="sel-partner-btn text-left">
-                    <span class="text-sm font-bold text-ink">${escapeHtml(p.name)}</span>
-                    ${active ? '<span class="ml-2 rounded-full bg-forest px-2 py-0.5 text-[10px] font-bold text-white">ACTIVO</span>' : ''}
-                  </button>
-                  <button type="button" data-del-partner="${escapeHtml(p.id)}" class="del-partner-btn rounded-xl border border-rose-200 bg-roseSoft px-3 py-1.5 text-xs font-bold text-roseText hover:bg-roseText hover:text-white">Quitar</button>
-                </div>
-              `;
-            })
-            .join('');
-        }
-
-        document.getElementById('configCategoriesList').innerHTML = state.categories
-          .map((cat, idx) => `
-            <div class="flex items-center justify-between gap-2 rounded-2xl border border-line bg-cream px-4 py-2.5">
-              <span class="text-sm font-semibold text-ink">${escapeHtml(cat)}</span>
-              <button type="button" data-del-cat="${idx}" class="del-cat-btn rounded-xl border border-rose-200 bg-roseSoft px-3 py-1.5 text-xs font-bold text-roseText hover:bg-roseText hover:text-white">Quitar</button>
-            </div>
-          `)
-          .join('');
-      }
-
-      function renderAll() {
-        renderSyncBadges();
-        renderInicio();
-        renderStats();
-        renderConfig();
-      }
-
-      function openRegisterModal(type = 'income') {
-        registerType = type;
-        const tabInc = document.getElementById('tabIncome');
-        const tabExp = document.getElementById('tabExpense');
-        if (type === 'income') {
-          tabInc.className = 'rounded-xl bg-forest py-2.5 text-sm font-bold text-white';
-          tabExp.className = 'rounded-xl py-2.5 text-sm font-bold text-muted';
-        } else {
-          tabExp.className = 'rounded-xl bg-roseText py-2.5 text-sm font-bold text-white';
-          tabInc.className = 'rounded-xl py-2.5 text-sm font-bold text-muted';
-        }
-
-        const activeAcc = getActiveAccount();
-        document.getElementById('regAccount').innerHTML = state.accounts
-          .map((a) => `<option value="${escapeHtml(a.id)}" ${a.id === activeAcc.id ? 'selected' : ''}>${escapeHtml(a.name)}</option>`)
-          .join('');
-
-        document.getElementById('regCategory').innerHTML = state.categories
-          .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
-          .join('');
-
-        document.getElementById('regPartner').innerHTML =
-          `<option value="">Sin socio</option>` +
-          state.partners
-            .map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === state.activePartnerId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`)
-            .join('');
-
-        document.getElementById('regConcept').value = '';
-        document.getElementById('regAmount').value = '';
-        document.getElementById('regDate').value = todayIsoDate();
-
-        const modal = document.getElementById('modalRegister');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeRegisterModal() {
-        const modal = document.getElementById('modalRegister');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      function openDetailModal(movId) {
-        const m = state.movements.find((item) => item.id === movId);
-        if (!m) return;
-        selectedMovementId = m.id;
-        const acc = state.accounts.find((a) => a.id === m.accountId);
-        const delInfo = getDeletionInfo(m.createdAt);
-
-        document.getElementById('detailCode').textContent = m.code;
-        document.getElementById('detailConcept').textContent = m.concept;
-        document.getElementById('detailRows').innerHTML = `
-          <div class="flex justify-between"><span class="text-muted">Tipo</span><span class="font-bold ${m.type === 'income' ? 'text-forest' : 'text-roseText'}">${m.type === 'income' ? 'Entrada (+)' : 'Gasto (-)'}</span></div>
-          <div class="flex justify-between"><span class="text-muted">Importe</span><span class="font-bold tabular-nums">${formatEur(m.amount, false)}</span></div>
-          <div class="flex justify-between"><span class="text-muted">Obra / Cuenta</span><span class="font-semibold">${escapeHtml(acc ? acc.name : m.accountId)}</span></div>
-          <div class="flex justify-between"><span class="text-muted">Categoría</span><span class="font-semibold">${escapeHtml(m.category)}</span></div>
-          <div class="flex justify-between"><span class="text-muted">Socio</span><span class="font-semibold">${escapeHtml(m.partnerName || 'Sin socio')}</span></div>
-          <div class="flex justify-between"><span class="text-muted">Fecha contable</span><span class="font-semibold">${escapeHtml(m.accountingDate || '')}</span></div>
-          <div class="flex justify-between"><span class="text-muted">Emitido</span><span class="font-semibold">${formatDateTime(m.createdAt)}</span></div>
-        `;
-
-        const delBtn = document.getElementById('btnDeleteDetail');
-        const msgEl = document.getElementById('detailWindowMsg');
-        if (delInfo.canDelete) {
-          delBtn.classList.remove('hidden');
-          msgEl.textContent = `Comprobante inmutable. Eliminable durante ${delInfo.minutesLeft} min más.`;
-        } else {
-          delBtn.classList.add('hidden');
-          msgEl.textContent = 'Han pasado más de 60 minutos: no se puede eliminar. Emite rectificativa.';
-        }
-
-        const modal = document.getElementById('modalDetail');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeDetailModal() {
-        selectedMovementId = null;
-        const modal = document.getElementById('modalDetail');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      function exportCsv(onlyActiveAccount = false) {
-        const activeAcc = getActiveAccount();
-        const accMap = new Map(state.accounts.map((a) => [a.id, a.name]));
-        const list = onlyActiveAccount
-          ? state.movements.filter((m) => m.accountId === activeAcc.id)
-          : state.movements;
-
-        const headers = ['Codigo', 'Fecha_Contable', 'Emitido', 'Obra_Cuenta', 'Tipo', 'Categoria', 'Concepto', 'Socio', 'Importe_EUR', 'Rectifica_A'];
-        const rows = list.map((m) => [
-          m.code,
-          m.accountingDate || '',
-          m.createdAt,
-          accMap.get(m.accountId) || m.accountId,
-          m.type === 'income' ? 'Entrada' : 'Gasto',
-          m.category,
-          m.concept,
-          m.partnerName || '',
-          (m.type === 'income' ? m.amount : -m.amount).toFixed(2).replace('.', ','),
-          m.rectifiesCode || '',
-        ]);
-
-        const csv = [headers, ...rows]
-          .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(';'))
-          .join('\n');
-        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = onlyActiveAccount
-          ? `${activeAcc.name.toLowerCase().replace(/[^a-z0-9]+/gi, '_')}.csv`
-          : `${state.roomCode.toLowerCase()}_todo_excel.csv`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('CSV exportado.');
-      }
-
-      function bindEvents() {
-        document.getElementById('navInicio').addEventListener('click', () => switchView('inicio'));
-        document.getElementById('navStats').addEventListener('click', () => {
-          renderStats();
-          switchView('estadisticas');
-        });
-        document.getElementById('navConfig').addEventListener('click', () => {
-          renderConfig();
-          switchView('config');
-        });
-        document.getElementById('navPlus').addEventListener('click', () => openRegisterModal('income'));
-        document.getElementById('btnHeaderCode').addEventListener('click', () => {
-          renderConfig();
-          switchView('config');
-          document.getElementById('roomCodeInput').focus();
-        });
-
-        document.getElementById('btnOpenIncome').addEventListener('click', () => openRegisterModal('income'));
-        document.getElementById('btnOpenExpense').addEventListener('click', () => openRegisterModal('expense'));
-        document.getElementById('tabIncome').addEventListener('click', () => openRegisterModal('income'));
-        document.getElementById('tabExpense').addEventListener('click', () => openRegisterModal('expense'));
-        document.getElementById('btnCloseRegister').addEventListener('click', closeRegisterModal);
-
-        document.getElementById('inicioAccountSelect').addEventListener('change', (e) => {
-          state.activeAccountId = e.target.value;
-          persistState();
-          renderInicio();
-        });
-
-        document.getElementById('searchMovements').addEventListener('input', renderInicio);
-
-        document.getElementById('categoryChips').addEventListener('click', (e) => {
-          const btn = e.target.closest('.chip-btn');
-          if (!btn) return;
-          currentChip = btn.dataset.chip;
-          renderInicio();
-        });
-
-        document.getElementById('movementsContainer').addEventListener('click', (e) => {
-          const row = e.target.closest('.mov-row');
-          if (!row) return;
-          openDetailModal(row.dataset.mov);
-        });
-
-        document.getElementById('btnInicioCsv').addEventListener('click', () => exportCsv(true));
-        document.getElementById('btnExportAllCsv').addEventListener('click', () => exportCsv(false));
-
-        document.getElementById('registerForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const accountId = document.getElementById('regAccount').value;
-          const concept = document.getElementById('regConcept').value.trim();
-          const amount = parseFloat(document.getElementById('regAmount').value);
-          const accountingDate = document.getElementById('regDate').value || todayIsoDate();
-          const category = document.getElementById('regCategory').value;
-          const partnerId = document.getElementById('regPartner').value;
-          if (!concept || !(amount > 0)) return;
-
-          const partner = state.partners.find((p) => p.id === partnerId);
-          const code = nextInvoiceCode();
-          state.movements.unshift({
-            id: 'mov-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-            code,
-            accountId,
-            type: registerType,
-            amount: Math.round(amount * 100) / 100,
-            category,
-            concept,
-            accountingDate,
-            partnerId: partner ? partner.id : null,
-            partnerName: partner ? partner.name : '',
-            createdAt: new Date().toISOString(),
-            isRectification: false,
-            rectifiesCode: null,
-          });
-          state.activeAccountId = accountId;
-          persistState();
-          closeRegisterModal();
-          renderAll();
-          showToast(`Comprobante ${code} guardado.`);
-        });
-
-        document.getElementById('btnCloseDetail').addEventListener('click', closeDetailModal);
-
-        document.getElementById('btnDeleteDetail').addEventListener('click', () => {
-          const m = state.movements.find((item) => item.id === selectedMovementId);
-          if (!m) return;
-          const info = getDeletionInfo(m.createdAt);
-          if (!info.canDelete) {
-            openDetailModal(m.id);
-            return;
-          }
-          openConfirm('Eliminar comprobante', `¿Eliminar ${m.code} ("${m.concept}")?`, 'Eliminar', () => {
-            state.movements = state.movements.filter((item) => item.id !== m.id);
-            persistState();
-            closeDetailModal();
-            renderAll();
-            showToast(`${m.code} eliminado.`);
-          });
-        });
-
-        document.getElementById('btnRectifyDetail').addEventListener('click', () => {
-          const orig = state.movements.find((item) => item.id === selectedMovementId);
-          if (!orig) return;
-          const code = nextInvoiceCode();
-          state.movements.unshift({
-            id: 'mov-' + Date.now() + '-rect',
-            code,
-            accountId: orig.accountId,
-            type: orig.type === 'income' ? 'expense' : 'income',
-            amount: orig.amount,
-            category: orig.category,
-            concept: `Rectificativa de ${orig.code}: ${orig.concept}`,
-            accountingDate: todayIsoDate(),
-            partnerId: orig.partnerId,
-            partnerName: orig.partnerName,
-            createdAt: new Date().toISOString(),
-            isRectification: true,
-            rectifiesCode: orig.code,
-          });
-          persistState();
-          closeDetailModal();
-          renderAll();
-          showToast(`Rectificativa ${code} emitida.`);
-        });
-
-        document.getElementById('statsMonthInput').addEventListener('change', renderStats);
-        document.getElementById('statsAccountSelect').addEventListener('change', renderStats);
-
-        document.getElementById('companyForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          state.companyName = document.getElementById('companyNameInput').value.trim() || 'Tejados y Reformas La Unión';
-          state.companySubtitle = document.getElementById('companySubtitleInput').value.trim() || 'Las cuentas de tus obras.';
-          persistState();
-          renderAll();
-          showToast('Datos de empresa guardados.');
-        });
-
-        document.getElementById('btnCopyRoomCode').addEventListener('click', () => {
-          const code = document.getElementById('roomCodeInput').value.trim().toUpperCase() || state.roomCode;
-          const ta = document.createElement('textarea');
-          ta.value = code;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showToast('Código copiado.');
-          } catch (_) {
-            showToast('No se pudo copiar.');
-          }
-          ta.remove();
-        });
-
-        document.getElementById('btnJoinRoomCode').addEventListener('click', () => {
-          const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
-          if (!CODE_REGEX.test(code)) {
-            showToast('Usa el formato UNION-XXXX-XXXX.');
-            return;
-          }
-          state.roomCode = code;
-          saveLocalState();
-          renderSyncBadges();
-          if (db) {
-            subscribeRoom(code, true);
-            showToast(`Conectado a sala ${code}`);
-          } else {
-            showToast(`Código ${code} guardado (demo local).`);
-          }
-        });
-
-        document.getElementById('btnGenerateNewRoom').addEventListener('click', () => {
-          const code = generateRoomCode();
-          state = createInitialState(code);
-          saveLocalState();
-          renderAll();
-          if (db) {
-            subscribeRoom(code, true);
-          }
-          showToast(`Nuevo código ${code}`);
-        });
-
-        document.getElementById('btnToggleFirebasePanel').addEventListener('click', () => {
-          document.getElementById('firebasePanel').classList.toggle('hidden');
-        });
-
-        document.getElementById('firebasePanel').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const cfg = {
-            apiKey: document.getElementById('fbApiKey').value.trim(),
-            authDomain: document.getElementById('fbAuthDomain').value.trim(),
-            projectId: document.getElementById('fbProjectId').value.trim(),
-            storageBucket: document.getElementById('fbStorageBucket').value.trim(),
-            messagingSenderId: document.getElementById('fbMessagingSenderId').value.trim(),
-            appId: document.getElementById('fbAppId').value.trim(),
-          };
-          if (!cfg.apiKey || !cfg.projectId || !cfg.appId) {
-            showToast('Completa apiKey, projectId y appId.');
-            return;
-          }
-          localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
-          await connectFirebase();
-        });
-
-        document.getElementById('btnDisconnectFirebase').addEventListener('click', async () => {
-          localStorage.removeItem(FB_CFG_KEY);
-          populateFirebaseInputs();
-          await connectFirebase();
-          showToast('Modo demo local activado.');
-        });
-
-        document.getElementById('showAllAccountsToggle').addEventListener('change', (e) => {
-          state.showAllAccountsOption = e.target.checked;
-          persistState();
-          renderStats();
-        });
-
-        document.getElementById('addAccountForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('newAccountInput');
-          const name = input.value.trim();
-          if (!name) return;
-          const acc = { id: 'acc-' + Date.now(), name };
-          state.accounts.push(acc);
-          state.activeAccountId = acc.id;
-          input.value = '';
-          persistState();
-          renderAll();
-          showToast(`Obra "${name}" añadida.`);
-        });
-
-        document.getElementById('configAccountsList').addEventListener('click', (e) => {
-          const btn = e.target.closest('.del-acc-btn');
-          if (!btn || state.accounts.length <= 1) return;
-          const id = btn.dataset.delAcc;
-          const acc = state.accounts.find((a) => a.id === id);
-          if (!acc) return;
-          openConfirm('Quitar obra / cuenta', `¿Quitar "${acc.name}" y sus movimientos?`, 'Quitar', () => {
-            state.accounts = state.accounts.filter((a) => a.id !== id);
-            state.movements = state.movements.filter((m) => m.accountId !== id);
-            if (state.activeAccountId === id) state.activeAccountId = state.accounts[0].id;
-            persistState();
-            renderAll();
-          });
-        });
-
-        document.getElementById('addPartnerForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('newPartnerInput');
-          const name = input.value.trim();
-          if (!name) return;
-          const p = { id: 'soc-' + Date.now(), name };
-          state.partners.push(p);
-          state.activePartnerId = p.id;
-          input.value = '';
-          persistState();
-          renderAll();
-          showToast(`Socio "${name}" añadido.`);
-        });
-
-        document.getElementById('configPartnersList').addEventListener('click', (e) => {
-          const del = e.target.closest('.del-partner-btn');
-          if (del) {
-            const id = del.dataset.delPartner;
-            state.partners = state.partners.filter((p) => p.id !== id);
-            if (state.activePartnerId === id) {
-              state.activePartnerId = state.partners[0]?.id || null;
-            }
-            persistState();
-            renderAll();
-            return;
-          }
-          const sel = e.target.closest('.sel-partner-btn');
-          if (sel) {
-            state.activePartnerId = sel.dataset.selPartner;
-            persistState();
-            renderAll();
-          }
-        });
-
-        document.getElementById('addCategoryForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('newCategoryInput');
-          const name = input.value.trim();
-          if (!name || name.toLowerCase() === 'todas') return;
-          if (state.categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
-            showToast('La categoría ya existe.');
-            return;
-          }
-          state.categories.push(name);
-          input.value = '';
-          persistState();
-          renderAll();
-          showToast(`Categoría "${name}" añadida.`);
-        });
-
-        document.getElementById('configCategoriesList').addEventListener('click', (e) => {
-          const btn = e.target.closest('.del-cat-btn');
-          if (!btn || state.categories.length <= 1) return;
-          const idx = Number(btn.dataset.delCat);
-          const removed = state.categories[idx];
-          state.categories = state.categories.filter((_, i) => i !== idx);
-          state.movements.forEach((m) => {
-            if (m.category === removed) m.category = state.categories[0] || 'Otros';
-          });
-          persistState();
-          renderAll();
-        });
-
-        document.getElementById('btnResetAll').addEventListener('click', () => {
-          openConfirm('Borrar todo y reiniciar a 0', 'Se borrarán movimientos, socios, obras extra y categorías.', 'Reiniciar', () => {
-            state = createInitialState(state.roomCode);
-            currentChip = 'Todas';
-            persistState({ isNew: true });
-            renderAll();
-            switchView('inicio');
-            showToast('Reiniciado a 0.');
-          });
-        });
-
-        document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
-        document.getElementById('btnConfirmOk').addEventListener('click', () => {
-          const fn = confirmCallback;
-          closeConfirm();
-          if (typeof fn === 'function') fn();
-        });
-      }
-
-      async function init() {
-        document.getElementById('statsMonthInput').value = currentMonthKey();
-        populateFirebaseInputs();
-        bindEvents();
-        renderAll();
-        await connectFirebase();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
-  </script>
-</body>
-</html>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325
